@@ -25,22 +25,22 @@ export function AdminDashboard({ initialRecords }: { initialRecords: TrackingRec
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-medium tracking-[0.25em] text-fg-muted uppercase">Back office</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">Suivi des colis</h1>
-          <p className="mt-2 text-sm text-fg-muted">Générez des codes, mettez à jour les statuts et gérez les suivis clients.</p>
+          <p className="font-mono text-xs font-medium tracking-[0.14em] text-fg-muted uppercase">Back office</p>
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Suivi des colis</h1>
+          <p className="mt-1.5 text-sm text-fg-muted">Générez des codes, mettez à jour les statuts et gérez les suivis clients.</p>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => router.refresh()}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium text-fg transition hover:bg-bg-elev"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-fg transition-colors hover:bg-bg-inverse"
           >
             <RefreshCw className="size-4" /> Actualiser
           </button>
           <form action={logoutAdmin}>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium text-fg transition hover:bg-bg-elev"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-fg transition-colors hover:bg-bg-inverse"
             >
               <LogOut className="size-4" /> Déconnexion
             </button>
@@ -48,8 +48,8 @@ export function AdminDashboard({ initialRecords }: { initialRecords: TrackingRec
         </div>
       </div>
 
-      <div className="rounded-3xl border border-line bg-bg-elev p-6 sm:p-8">
-        <h2 className="font-display text-xl font-bold tracking-tight">Créer un code de suivi</h2>
+      <div className="rounded-xl border border-line bg-white p-6 sm:p-7">
+        <h2 className="font-display text-lg font-semibold tracking-tight">Créer un code de suivi</h2>
         <form
           action={async (fd) => {
             await createAction(fd);
@@ -58,34 +58,34 @@ export function AdminDashboard({ initialRecords }: { initialRecords: TrackingRec
             setStatus(TRACKING_STATUSES[0]);
             router.refresh();
           }}
-          className="mt-6 grid gap-4 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_2fr_auto]"
+          className="mt-5 grid gap-4 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_2fr_auto]"
         >
           <div>
-            <label className="mb-2 block text-sm font-medium">Code (optionnel)</label>
+            <label className="mb-1.5 block text-sm font-medium">Code (optionnel)</label>
             <div className="flex gap-2">
               <input
                 name="code"
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 placeholder="ADH-XXXXX"
-                className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm font-mono outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+                className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm font-mono outline-none focus:border-accent"
               />
               <button
                 type="button"
                 onClick={() => setCode(generateCode())}
-                className="shrink-0 rounded-2xl border border-line px-4 py-3 text-sm font-medium hover:bg-bg"
+                className="shrink-0 rounded-lg border border-line bg-bg-inverse px-3.5 py-2.5 text-sm font-medium hover:bg-bg-inverse-soft"
               >
                 Générer
               </button>
             </div>
           </div>
           <div>
-            <label className="mb-2 block text-sm font-medium">Statut</label>
+            <label className="mb-1.5 block text-sm font-medium">Statut</label>
             <select
               name="status"
               value={status}
               onChange={(e) => setStatus(e.target.value as TrackingStatus)}
-              className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-accent"
             >
               {TRACKING_STATUSES.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -93,39 +93,39 @@ export function AdminDashboard({ initialRecords }: { initialRecords: TrackingRec
             </select>
           </div>
           <div>
-            <label className="mb-2 block text-sm font-medium">Note (optionnel)</label>
+            <label className="mb-1.5 block text-sm font-medium">Note (optionnel)</label>
             <input
               name="note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Ex: Départ vol cargo prévu vendredi"
-              className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-accent"
             />
           </div>
           <div className="flex items-end">
             <button
               type="submit"
               disabled={createPending}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-60"
             >
               <Plus className="size-4" /> {createPending ? "Création..." : "Créer"}
             </button>
           </div>
         </form>
         {createState && !createState.ok && (
-          <p className="mt-4 rounded-xl bg-danger/[0.08] px-4 py-3 text-sm text-danger">{createState.error}</p>
+          <p className="mt-4 rounded-lg bg-danger/[0.08] px-4 py-3 text-sm text-danger">{createState.error}</p>
         )}
         {createState && createState.ok && (
-          <p className="mt-4 rounded-xl bg-accent/10 px-4 py-3 text-sm text-accent-text">
+          <p className="mt-4 rounded-lg bg-accent/[0.08] px-4 py-3 text-sm text-accent-text">
             Code {createState.record.code} créé avec le statut « {createState.record.status} ».
           </p>
         )}
       </div>
 
-      <div className="rounded-3xl border border-line bg-bg-elev p-6 sm:p-8">
+      <div className="rounded-xl border border-line bg-white p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold tracking-tight">Codes existants</h2>
-          <span className="rounded-full bg-bg px-3 py-1 text-xs font-medium text-fg-muted">{initialRecords.length} code(s)</span>
+          <h2 className="font-display text-lg font-semibold tracking-tight">Codes existants</h2>
+          <span className="rounded-md bg-bg-inverse px-2.5 py-1 text-xs font-medium text-fg-muted">{initialRecords.length} code(s)</span>
         </div>
 
         {initialRecords.length === 0 ? (

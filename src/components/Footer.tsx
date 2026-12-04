@@ -31,19 +31,30 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative border-t border-line-inverse bg-bg-inverse text-fg-inverse pt-20 pb-8 overflow-hidden">
-      <div className="absolute inset-0 grid-fade opacity-40" aria-hidden="true" />
-      <div className="container-shell relative">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:gap-8">
+    <footer className="border-t border-line bg-bg-inverse text-fg pt-16 pb-8">
+      <div className="container-shell">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1fr] lg:gap-8">
           <div className="max-w-sm">
-            <Link
-              href="/"
-              className="inline-flex items-center"
-            >
-              <Image src="/images/logo.png" alt="Adhilix" width={2080} height={550} className="h-11 w-auto" />
+            <Link href="/" className="inline-flex items-center">
+              <Image
+                src="/images/logo.png"
+                alt="Adhilix"
+                width={2080}
+                height={550}
+                className="h-9 w-auto"
+              />
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-fg-inverse-muted">{t("footer.desc")}</p>
-            <a href={SITE.whatsappLink("Bonjour Adhilix, je souhaite passer une commande.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong">
+            <p className="mt-4 text-sm leading-relaxed text-fg-muted">
+              {t("footer.desc")}
+            </p>
+            <a
+              href={SITE.whatsappLink(
+                "Bonjour Adhilix, je souhaite passer une commande."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-fg px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-fg/88"
+            >
               <WhatsAppIcon className="size-4" />
               {t("nav.whatsappLong")}
             </a>
@@ -51,11 +62,18 @@ export function Footer() {
 
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-fg-inverse-muted">{group.title}</p>
-              <ul className="mt-5 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                {group.title}
+              </p>
+              <ul className="mt-4 space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-fg-inverse/85 transition hover:text-accent-text">{link.label}</Link>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-fg/80 transition-colors hover:text-fg"
+                    >
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -63,22 +81,38 @@ export function Footer() {
           ))}
 
           <div>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-fg-inverse-muted">{t("footer.contact")}</p>
-            <ul className="mt-5 space-y-3 text-sm text-fg-inverse/85">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">
+              {t("footer.contact")}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-fg/80">
               <li>
-                <a href={SITE.whatsappLink("Bonjour Adhilix, j'ai une question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition hover:text-accent-text">
-                  WhatsApp <ArrowUpRight className="size-3.5" />
+                <a
+                  href={SITE.whatsappLink("Bonjour Adhilix, j'ai une question.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+                >
+                  WhatsApp <ArrowUpRight className="size-3.5 text-fg-muted" />
                 </a>
               </li>
-              <li><a href="mailto:hello@adhilix.com" className="transition hover:text-accent-text">hello@adhilix.com</a></li>
+              <li>
+                <a
+                  href="mailto:hello@adhilix.com"
+                  className="transition-colors hover:text-fg"
+                >
+                  hello@adhilix.com
+                </a>
+              </li>
               <li>{SITE.whatsappNumber}</li>
               <li>{SITE.location}</li>
-              <li className="text-fg-inverse-muted">{t("footer.warehouses")} {SITE.warehouses}</li>
+              <li className="text-fg-muted">
+                {t("footer.warehouses")} {SITE.warehouses}
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-line-inverse pt-6 text-xs text-fg-inverse-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-xs text-fg-muted md:flex-row md:items-center md:justify-between">
           <p>© 2026 Adhilix. {t("footer.rights")}</p>
           <p>{t("footer.tagline")}</p>
         </div>

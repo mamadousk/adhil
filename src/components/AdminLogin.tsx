@@ -17,18 +17,18 @@ export function AdminLogin() {
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="rounded-3xl border border-line bg-bg-elev p-8">
-        <div className="flex size-12 items-center justify-center rounded-2xl bg-accent/15 text-accent-text">
-          <Lock className="size-5" />
+      <div className="rounded-xl border border-line bg-white p-7 sm:p-8">
+        <div className="flex size-10 items-center justify-center rounded-lg bg-bg-inverse text-fg border border-line">
+          <Lock className="size-4.5" />
         </div>
-        <h1 className="mt-6 font-display text-3xl font-extrabold tracking-tight">Accès administration</h1>
+        <h1 className="mt-5 font-display text-2xl font-bold tracking-tight">Accès administration</h1>
         <p className="mt-2 text-sm leading-relaxed text-fg-muted">
           Cette page est réservée à l&apos;administration Adhilix.
         </p>
 
-        <form action={action} className="mt-8 space-y-4">
+        <form action={action} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="password" className="mb-2 block text-sm font-medium text-fg">
+            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-fg">
               Mot de passe
             </label>
             <input
@@ -37,17 +37,17 @@ export function AdminLogin() {
               type="password"
               required
               autoComplete="current-password"
-              className="w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-sm outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-accent"
               placeholder="Entrez le mot de passe"
             />
           </div>
           {state?.error && (
-            <p className="rounded-xl bg-danger/[0.08] px-4 py-3 text-sm text-danger">{state.error}</p>
+            <p className="rounded-lg bg-danger/[0.08] px-4 py-3 text-sm text-danger">{state.error}</p>
           )}
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-2xl bg-accent px-5 py-3.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong disabled:opacity-60"
+            className="w-full rounded-lg bg-accent px-5 py-3 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-60"
           >
             {pending ? "Connexion..." : "Se connecter"}
           </button>
