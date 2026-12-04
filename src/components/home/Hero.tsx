@@ -64,11 +64,7 @@ export function Hero() {
               <span className="mt-1 block text-accent-text">{t("hero.title2")}</span>
             </h1>
 
-            <p className="mt-5 font-display text-lg font-medium italic text-fg/85 sm:text-xl">
-              {t("hero.badge")}
-            </p>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
               {t("hero.desc")}
             </p>
 
