@@ -44,22 +44,19 @@ export function Header() {
     };
   }, [open]);
 
-  const isHome = pathname === "/";
-  const floating = scrolled || !isHome;
-
   const toggleLang = () => setLang(lang === "fr" ? "en" : "fr");
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          floating ? "px-3 pt-3 sm:px-5 sm:pt-4" : "px-4 pt-4 sm:px-8 sm:pt-5"
+          scrolled ? "px-3 pt-3 sm:px-5 sm:pt-4" : "px-4 pt-4 sm:px-8 sm:pt-5"
         }`}
       >
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-300 ${
-            floating
-              ? "h-14 max-w-6xl rounded-full border border-white/12 bg-[#141312]/90 px-4 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:h-16 sm:px-5"
+            scrolled
+              ? "h-14 max-w-6xl rounded-full border border-line bg-white/92 px-4 shadow-[0_10px_32px_rgba(20,20,19,0.08)] backdrop-blur-xl sm:h-16 sm:px-5"
               : "h-14 max-w-[1240px] rounded-full border border-transparent bg-transparent px-1 sm:h-16"
           }`}
         >
@@ -69,7 +66,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
-            className="inline-flex items-center gap-2.5 rounded-full px-2.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            className="inline-flex items-center gap-2.5 rounded-full px-2.5 py-2 text-sm font-medium text-fg transition-colors hover:bg-bg-inverse"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
             <span className="hidden sm:inline">Menu</span>
@@ -88,19 +85,19 @@ export function Header() {
               width={2080}
               height={550}
               priority
-              className="h-7 w-auto brightness-0 invert sm:h-8"
+              className="h-7 w-auto sm:h-8"
             />
           </Link>
 
-          {/* Right: Language pill + Primary white pill CTA */}
+          {/* Right: Language pill + Primary pill CTA */}
           <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={toggleLang}
               aria-label="Changer de langue"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/12 sm:px-3.5 sm:py-2"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-bg-inverse sm:px-3.5 sm:py-2"
             >
-              <Globe className="size-3.5 text-white/80" />
+              <Globe className="size-3.5 text-fg-muted" />
               <span>{(lang as Lang).toUpperCase()}</span>
             </button>
 
@@ -110,7 +107,7 @@ export function Header() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#141312] transition-colors hover:bg-white/90 sm:px-5 sm:py-2.5 sm:text-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-fg/88 sm:px-5 sm:py-2.5 sm:text-sm whitespace-nowrap"
             >
               <span>{t("nav.whatsapp")}</span>
               <ArrowRight className="size-3.5 sm:size-4" />
@@ -119,21 +116,21 @@ export function Header() {
         </div>
       </header>
 
-      {/* Full-screen dark editorial navigation drawer */}
+      {/* Full-screen light editorial navigation drawer */}
       <div
         inert={!open}
-        className={`fixed inset-0 z-40 bg-[#121110]/98 backdrop-blur-xl transition-opacity duration-250 ${
+        className={`fixed inset-0 z-40 bg-white/98 backdrop-blur-xl transition-opacity duration-250 ${
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
         <div className="container-shell flex h-full flex-col pt-28 pb-10 overflow-y-auto">
-          <p className="font-mono text-xs tracking-[0.16em] text-white/45 uppercase">
+          <p className="font-mono text-xs tracking-[0.16em] text-fg-muted uppercase">
             Navigation
           </p>
           <nav
-            className="mt-6 flex flex-col divide-y divide-white/10 border-t border-white/10"
+            className="mt-6 flex flex-col divide-y divide-line border-t border-line"
             aria-label="Navigation principale"
           >
             {NAV.map((link, idx) => (
@@ -144,14 +141,14 @@ export function Header() {
                 className="group flex items-center justify-between py-4 sm:py-5"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-white/40">
+                  <span className="font-mono text-xs text-fg-muted">
                     0{idx + 1}
                   </span>
-                  <span className="font-display text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-accent sm:text-3xl">
+                  <span className="font-display text-2xl font-bold tracking-tight text-fg transition-colors group-hover:text-accent-text sm:text-3xl">
                     {t(link.key)}
                   </span>
                 </div>
-                <ArrowUpRight className="size-5 text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                <ArrowUpRight className="size-5 text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
               </Link>
             ))}
           </nav>
@@ -171,7 +168,7 @@ export function Header() {
             <Link
               href="/suivi"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-semibold text-fg transition-colors hover:bg-bg-inverse"
             >
               {t("nav.track")}
               <ArrowUpRight className="size-4" />

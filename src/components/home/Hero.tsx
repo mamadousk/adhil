@@ -54,21 +54,21 @@ export function Hero() {
   ];
 
   return (
-    <section className="relative bg-[#141312] text-white pt-28 pb-16 md:pt-36 md:pb-24">
+    <section className="relative bg-bg text-fg pt-28 pb-16 md:pt-36 md:pb-24">
       <div className="container-shell">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.08fr] lg:gap-14">
           {/* Left editorial column */}
           <div>
             <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]">
-              <span className="block text-white">{t("hero.title1")}</span>
-              <span className="mt-1 block text-accent">{t("hero.title2")}</span>
+              <span className="block text-fg">{t("hero.title1")}</span>
+              <span className="mt-1 block text-accent-text">{t("hero.title2")}</span>
             </h1>
 
-            <p className="mt-5 font-display text-lg font-medium italic text-white/90 sm:text-xl">
+            <p className="mt-5 font-display text-lg font-medium italic text-fg/85 sm:text-xl">
               {t("hero.badge")}
             </p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-[17px]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
               {t("hero.desc")}
             </p>
 
@@ -86,7 +86,7 @@ export function Hero() {
               </a>
               <Link
                 href="/suivi"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3.5 text-sm font-semibold text-fg transition-colors hover:bg-bg-inverse"
               >
                 {t("hero.cta2")}
               </Link>
@@ -94,7 +94,7 @@ export function Hero() {
           </div>
 
           {/* Right interactive photo carousel with overlaid stats bar */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#1c1a18] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-bg-inverse shadow-[0_20px_50px_rgba(20,20,19,0.10)]">
             <div className="relative aspect-[16/11] w-full overflow-hidden">
               {SLIDES.map((slide, i) => (
                 <div
@@ -167,14 +167,14 @@ export function Hero() {
               </div>
 
               {/* Bottom frosted stats overlay */}
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#141312]/95 via-[#141312]/80 to-transparent pt-12 pb-5 px-5 sm:px-7">
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#141312]/90 via-[#141312]/70 to-transparent pt-12 pb-5 px-5 sm:px-7">
                 <div className="grid grid-cols-3 gap-4">
                   {stats.map((s) => (
                     <div key={s.label}>
                       <p className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                         {s.value}
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-white/75 sm:text-xs">
+                      <p className="mt-0.5 text-[11px] leading-snug text-white/80 sm:text-xs">
                         {s.label}
                       </p>
                     </div>
