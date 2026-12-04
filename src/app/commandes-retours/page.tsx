@@ -53,22 +53,22 @@ const sections = [
 
 export default function CommandesRetoursPage() {
   return (
-    <main className="pt-28 pb-20 md:pt-36 md:pb-28">
+    <main className="pt-32 pb-24 md:pt-40 md:pb-32">
       <div className="container-shell">
         <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-xs font-medium tracking-[0.14em] text-fg-muted uppercase">Légal</p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+          <p className="font-mono text-xs font-medium tracking-[0.25em] text-fg-muted uppercase">Légal</p>
+          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
             Politique de commande et de retour
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-fg-muted">
+          <p className="mt-5 text-base leading-relaxed text-fg-muted sm:text-lg">
             Des règles claires pour les commandes sur demande, les modifications, les changements d&apos;avis et les cas de défaut ou non-conformité.
           </p>
 
-          <div className="mt-10 space-y-8">
+          <div className="mt-12 space-y-10">
             {sections.map((section) => (
-              <section key={section.title} className="border-t border-line pt-7">
-                <h2 className="font-display text-lg font-semibold tracking-tight sm:text-xl">{section.title}</h2>
-                <div className="mt-3 space-y-3 text-sm leading-relaxed text-fg-muted sm:text-[15px]">
+              <section key={section.title} className="border-t border-line pt-8">
+                <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{section.title}</h2>
+                <div className="mt-4 space-y-4 text-sm leading-relaxed text-fg-muted sm:text-base">
                   {section.body.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
@@ -77,9 +77,9 @@ export default function CommandesRetoursPage() {
             ))}
           </div>
 
-          <div className="mt-10 rounded-xl bg-bg-inverse border border-line p-5 text-sm text-fg-muted">
+          <div className="mt-12 rounded-3xl bg-bg-elev border border-line p-6 text-sm text-fg-muted">
             Voir aussi :{" "}
-            <Link href="/cgv" className="font-medium text-fg underline decoration-accent/50 underline-offset-4 hover:text-accent-text">
+            <Link href="/cgv" className="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4">
               CGV / CGS
             </Link>
             .

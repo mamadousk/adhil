@@ -3,20 +3,20 @@
 :root {
   --bg: #ffffff;
   --bg-elev: #ffffff;
-  --bg-inverse: #f7f6f2;
-  --bg-inverse-soft: #efede7;
-  --fg: #141413;
-  --fg-muted: #5c5b57;
-  --fg-inverse: #141413;
-  --fg-inverse-muted: #5c5b57;
-  --line: rgba(20, 20, 19, 0.1);
-  --line-inverse: rgba(20, 20, 19, 0.12);
-  --accent: #d9611c;
-  --accent-strong: #bf5112;
-  --accent-ink: #ffffff;
-  --accent-text: #b54b10;
+  --bg-inverse: #fffaf6;
+  --bg-inverse-soft: #fff5ed;
+  --fg: #171816;
+  --fg-muted: #5d615c;
+  --fg-inverse: #171816;
+  --fg-inverse-muted: #5d615c;
+  --line: rgba(23, 24, 22, 0.1);
+  --line-inverse: rgba(91, 63, 43, 0.16);
+  --accent: #f28a45;
+  --accent-strong: #e0752e;
+  --accent-ink: #1a120b;
+  --accent-text: #a8420d;
   --danger: #b42318;
-  --radius: 0.75rem;
+  --radius: 1.25rem;
 }
 
 @theme inline {
@@ -42,7 +42,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -50,12 +50,11 @@
     color: var(--fg);
     font-family: var(--font-body);
     text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: rgba(217, 97, 28, 0.18);
-    color: var(--fg);
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
   a, button, [role="button"], input, textarea, select {
@@ -73,15 +72,66 @@
   }
 
   .container-shell {
-    width: min(1160px, calc(100% - 2rem));
+    width: min(1200px, calc(100% - 2rem));
     margin-inline: auto;
   }
 
   @media (min-width: 768px) {
     .container-shell {
-      width: min(1160px, calc(100% - 3rem));
+      width: min(1200px, calc(100% - 3rem));
     }
   }
+
+  .glass {
+    background: linear-gradient(150deg, rgba(255,255,255,0.98), rgba(255,248,242,0.95));
+    border: 1px solid rgba(183, 112, 64, 0.18);
+    backdrop-filter: blur(16px);
+  }
+
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, rgba(178, 107, 61, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(178, 107, 61, 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 40%, transparent 100%);
+  }
+}
+
+/* Hero ambient animations */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(18px, -22px, 0) scale(1.03); }
+  66% { transform: translate3d(-14px, 14px, 0) scale(0.98); }
+}
+
+@keyframes drift-reverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-20px, 16px, 0) scale(1.04); }
+  66% { transform: translate3d(16px, -18px, 0) scale(0.97); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes marquee {
@@ -89,15 +139,23 @@
   to { transform: translateX(-50%); }
 }
 
-.animate-marquee {
-  animation: marquee 36s linear infinite;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+.animate-drift { animation: drift 14s ease-in-out infinite; }
+.animate-drift-reverse { animation: drift-reverse 16s ease-in-out infinite; }
+.animate-orbit { animation: orbit 28s linear infinite; }
+.animate-orbit-reverse { animation: orbit-reverse 22s linear infinite; }
+.animate-pulse-soft { animation: pulse-soft 4.5s ease-in-out infinite; }
+.animate-marquee { animation: marquee 32s linear infinite; }
+.animate-fade-up { animation: fade-up 0.8s cubic-bezier(.22,1,.36,1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-marquee {
+  .animate-drift, .animate-drift-reverse, .animate-orbit,
+  .animate-orbit-reverse, .animate-pulse-soft, .animate-marquee,
+  .animate-fade-up {
     animation: none !important;
   }
 }

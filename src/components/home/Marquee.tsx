@@ -21,13 +21,13 @@ function Row() {
       {MARQUEE_ITEMS.map((item) => {
         const Icon = svgMap[item];
         return (
-          <div key={item} className="flex items-center gap-2.5 text-fg-muted">
+          <div key={item} className="flex items-center gap-3 text-fg-inverse-muted/90">
             {Icon ? (
-              <Icon className="size-5 md:size-6 opacity-80" />
+              <Icon className="size-6 md:size-7" />
             ) : (
-              <span className="size-1 rounded-full bg-fg/25" />
+              <span className="size-1.5 rounded-full bg-accent/70" />
             )}
-            <span className="text-xs font-medium tracking-wide whitespace-nowrap md:text-sm">
+            <span className="font-display text-sm font-semibold tracking-wide whitespace-nowrap md:text-base">
               {item}
             </span>
           </div>
@@ -39,9 +39,9 @@ function Row() {
 
 export function Marquee() {
   return (
-    <div className="relative overflow-hidden border-y border-line bg-bg-inverse py-4">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-bg-inverse to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-bg-inverse to-transparent" />
+    <div className="relative overflow-hidden border-y border-line-inverse bg-bg-inverse-soft py-5">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-bg-inverse-soft to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-bg-inverse-soft to-transparent" />
       <div className="flex animate-marquee hover:[animation-play-state:paused]">
         <Row />
         <Row />
