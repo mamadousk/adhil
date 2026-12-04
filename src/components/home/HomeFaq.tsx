@@ -26,20 +26,29 @@ export function HomeFaq() {
   const { t, lang } = useLang();
   const faqs = lang === "en" ? faqsEn : faqsFr;
   return (
-    <section className="py-24 md:py-32">
-      <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section className="border-t border-line py-20 md:py-28">
+      <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <div>
-            <p className="font-mono text-xs font-medium tracking-[0.25em] text-fg-muted uppercase">{t("faq.kicker")}</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{t("faq.title")}</h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-fg-muted sm:text-lg">{t("faq.desc")}</p>
-            <Link href="/faq" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-fg transition hover:text-accent-text">
+            <p className="font-mono text-xs font-medium tracking-[0.14em] text-fg-muted uppercase">
+              {t("faq.kicker")}
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+              {t("faq.title")}
+            </h2>
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-fg-muted">
+              {t("faq.desc")}
+            </p>
+            <Link
+              href="/faq"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-accent-text"
+            >
               {t("faq.all")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 text-fg-muted" />
             </Link>
           </div>
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal>
           <FaqList items={faqs} />
         </Reveal>
       </div>
