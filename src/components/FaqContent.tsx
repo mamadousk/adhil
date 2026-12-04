@@ -28,25 +28,45 @@ export function FaqContent() {
   const { lang, t } = useLang();
   const faqs = lang === "en" ? faqsEn : faqsFr;
   return (
-    <main className="pt-32 pb-24 md:pt-40 md:pb-32">
+    <main className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="container-shell">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-xs font-medium tracking-[0.25em] text-fg-muted uppercase">FAQ</p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl">{t("faq.pageTitle")}</h1>
-          <p className="mt-5 text-base leading-relaxed text-fg-muted sm:text-lg">{t("faq.pageDesc")}</p>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-xs font-medium tracking-[0.14em] text-fg-muted uppercase">
+            FAQ
+          </p>
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl md:text-5xl">
+            {t("faq.pageTitle")}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-fg-muted">
+            {t("faq.pageDesc")}
+          </p>
         </div>
+
         <div className="mx-auto mt-12 max-w-3xl">
           <FaqList items={faqs} />
         </div>
-        <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-line-inverse bg-bg-inverse p-8 text-fg-inverse sm:p-10">
-          <h2 className="font-display text-2xl font-bold tracking-tight">{t("faq.moreTitle")}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-fg-inverse-muted">{t("faq.moreDesc")}</p>
+
+        <div className="mx-auto mt-12 max-w-3xl rounded-xl border border-line bg-bg-inverse p-7 sm:p-8">
+          <h2 className="font-display text-xl font-bold tracking-tight text-fg">
+            {t("faq.moreTitle")}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+            {t("faq.moreDesc")}
+          </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={SITE.whatsappLink("Bonjour Adhilix, j'ai une question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong">
+            <a
+              href={SITE.whatsappLink("Bonjour Adhilix, j'ai une question.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong"
+            >
               <WhatsAppIcon className="size-4" />
               {t("faq.moreCta")}
             </a>
-            <Link href="/suivi" className="inline-flex items-center justify-center rounded-full border border-line-inverse px-6 py-3.5 text-sm font-semibold text-fg-inverse transition hover:bg-accent/10">
+            <Link
+              href="/suivi"
+              className="inline-flex items-center justify-center rounded-lg border border-line bg-white px-5 py-3 text-sm font-medium text-fg transition-colors hover:bg-bg-inverse-soft"
+            >
               {t("nav.track")}
             </Link>
           </div>

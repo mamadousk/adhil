@@ -35,7 +35,11 @@ function pad(n: number) {
 const emptySubscribe = () => () => {};
 
 export function Countdown({ target }: { target: string }) {
-  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: 0,
     hours: 0,
@@ -60,31 +64,30 @@ export function Countdown({ target }: { target: string }) {
 
   if (mounted && timeLeft.total <= 0) {
     return (
-      <div className="rounded-3xl border border-accent/30 bg-accent/10 px-8 py-10 text-center">
-        <p className="font-display text-3xl font-extrabold tracking-tight text-fg-inverse sm:text-4xl">
+      <div className="rounded-xl border border-line bg-bg-inverse px-8 py-10 text-center">
+        <p className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">
           La boutique est ouverte !
         </p>
-        <p className="mt-3 text-fg-inverse-muted">Découvrez nos produits dès maintenant.</p>
+        <p className="mt-2 text-sm text-fg-muted">
+          Découvrez nos produits dès maintenant.
+        </p>
       </div>
     );
   }
 
   return (
     <div
-      className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+      className="grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-xl border border-line bg-bg-inverse sm:grid-cols-4 sm:divide-y-0"
       role="timer"
       aria-live="polite"
       aria-label="Compte à rebours avant l'ouverture de la boutique"
     >
       {units.map(({ key, label }) => (
-        <div
-          key={key}
-          className="rounded-3xl border border-line-inverse bg-white/80 px-4 py-6 text-center backdrop-blur sm:py-8"
-        >
-          <div className="font-mono text-4xl font-medium tracking-tight text-accent-text sm:text-5xl md:text-6xl">
+        <div key={key} className="px-4 py-6 text-center sm:py-7">
+          <div className="font-mono text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
             {key === "days" ? display[key] : pad(display[key])}
           </div>
-          <div className="mt-2 font-display text-xs font-semibold uppercase tracking-[0.2em] text-fg-inverse-muted sm:text-sm">
+          <div className="mt-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-fg-muted">
             {label}
           </div>
         </div>
