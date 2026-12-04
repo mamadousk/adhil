@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plane, ShieldCheck, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/BrandIcons";
@@ -17,35 +18,22 @@ const statValues = ["100%", "6", "FR · BE", "WhatsApp"];
 export function Hero() {
   const { t, lang } = useLang();
 
-  const routeSteps =
-    lang === "en"
-      ? [
-          { label: "Purchase & authenticity check", loc: "Paris / Brussels", done: true },
-          { label: "Air cargo departure", loc: "CDG → FIH", done: true },
-          { label: "Pickup or home delivery", loc: "Kinshasa, DRC", done: false },
-        ]
-      : [
-          { label: "Achat & contrôle d'authenticité", loc: "Paris / Bruxelles", done: true },
-          { label: "Départ fret aérien", loc: "CDG → FIH", done: true },
-          { label: "Retrait ou livraison à domicile", loc: "Kinshasa, RDC", done: false },
-        ];
-
   return (
     <section className="bg-bg pt-28 pb-16 md:pt-36 md:pb-20">
       <div className="container-shell">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-accent-text uppercase">
               <span className="size-1.5 rounded-full bg-accent" />
               {t("hero.badge")}
             </p>
 
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-fg text-balance sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-fg text-balance sm:text-5xl lg:text-[3.35rem]">
               {t("hero.title1")}{" "}
               <span className="text-accent-text">{t("hero.title2")}</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
               {t("hero.desc")}
             </p>
 
@@ -82,55 +70,50 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-line bg-bg-inverse p-6 sm:p-7">
-            <div className="flex items-center justify-between border-b border-line pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-fg text-white">
-                  <Plane className="size-4" />
-                </div>
-                <div>
-                  <p className="font-display text-sm font-semibold text-fg">
-                    {t("hero.card.title")}
-                  </p>
-                  <p className="text-xs text-fg-muted">{t("hero.card.sub")}</p>
-                </div>
-              </div>
-              <span className="rounded-md bg-white px-2.5 py-1 font-mono text-xs font-medium text-fg border border-line">
-                ADH-XXXXX
-              </span>
-            </div>
-
-            <ol className="mt-5 space-y-4">
-              {routeSteps.map((step, idx) => (
-                <li key={step.label} className="flex items-start gap-3.5">
-                  <span
-                    className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-mono ${
-                      step.done
-                        ? "border-accent bg-accent text-white"
-                        : "border-line bg-white text-fg-muted"
-                    }`}
-                  >
-                    {step.done ? <Check className="size-3" /> : idx + 1}
+          <div className="overflow-hidden rounded-2xl border border-line bg-bg-inverse">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <Image
+                src="/images/hero-logistics.jpg"
+                alt={
+                  lang === "en"
+                    ? "Adhilix personal shopping studio in Paris preparing sneakers and luxury parcel for air freight to Kinshasa"
+                    : "Atelier Adhilix à Paris préparant sneakers et colis de luxe pour le fret aérien vers Kinshasa"
+                }
+                fill
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover animate-hero-pan"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/94 px-3.5 py-2.5 backdrop-blur-md">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-fg text-white">
+                    <Plane className="size-3.5" />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-fg">{step.label}</p>
-                    <p className="mt-0.5 font-mono text-xs text-fg-muted">
-                      {step.loc}
+                  <div className="leading-tight">
+                    <p className="font-display text-xs font-semibold text-fg">
+                      {t("hero.card.title")}
+                    </p>
+                    <p className="text-[11px] text-fg-muted">
+                      {t("hero.card.sub")}
                     </p>
                   </div>
-                </li>
-              ))}
-            </ol>
+                </div>
+                <span className="rounded-md border border-line bg-bg-inverse px-2 py-1 font-mono text-[11px] font-medium text-fg">
+                  ADH-48291
+                </span>
+              </div>
+            </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-4 text-xs text-fg-muted">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-accent-text shrink-0" />
+            <div className="grid grid-cols-2 divide-x divide-line border-t border-line bg-white text-xs text-fg-muted">
+              <div className="flex items-center gap-2 px-4 py-3">
+                <ShieldCheck className="size-3.5 text-accent-text shrink-0" />
                 <span>
                   {lang === "en" ? "Verified authentic" : "Authenticité vérifiée"}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="size-4 text-accent-text shrink-0" />
+              <div className="flex items-center gap-2 px-4 py-3">
+                <MapPin className="size-3.5 text-accent-text shrink-0" />
                 <span>
                   {lang === "en" ? "Kinshasa delivery" : "Livraison Kinshasa"}
                 </span>
