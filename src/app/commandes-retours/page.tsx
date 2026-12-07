@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { absoluteSiteUrl, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Commandes & retours",
   description: "Politique de commande, modification, annulation et retour d'Adhilix.",
-  alternates: { canonical: "/commandes-retours" },
+  alternates: { canonical: absoluteSiteUrl("/commandes-retours") },
 };
 
 const sections = [

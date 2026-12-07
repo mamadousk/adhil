@@ -1,7 +1,8 @@
 export const SITE = {
   name: "Adhilix",
   domain: "adhilix.com",
-  url: "https://adhilix.com",
+  // Canonical host: Chrome may hide the www prefix in the address bar.
+  url: "https://www.adhilix.com",
   tagline: "Achat & Expédition Europe → RDC",
   description:
     "Adhilix achète pour vous sneakers, streetwear et articles de luxe en Europe, puis les expédie en RDC avec un suivi transparent.",
@@ -13,6 +14,22 @@ export const SITE = {
   location: "Kinshasa, RDC",
   warehouses: "France · Belgique",
 } as const;
+
+/** Public URLs that should be crawlable and included in the sitemap. */
+export const SITEMAP_ROUTES = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/boutique", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/suivi", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/cgv", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/commandes-retours", changeFrequency: "monthly", priority: 0.5 },
+] as const;
+
+/** Build absolute canonical URLs from the single production origin. */
+export function absoluteSiteUrl(pathname: string): string {
+  return new URL(pathname, SITE.url).toString();
+}
 
 export const NAV_LINKS = [
   { href: "/boutique", label: "Boutique" },

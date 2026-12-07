@@ -14,11 +14,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { LanguageProvider } from "@/components/LanguageProvider";
-
-const siteUrl = "https://adhilix.com";
+import { absoluteSiteUrl, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE.url),
   title: {
     default: "Adhilix | Achat & Expédition Europe → RDC",
     template: "%s | Adhilix",
@@ -37,8 +36,8 @@ export const metadata: Metadata = {
     title: "Adhilix | Achat & Expédition Europe → RDC",
     description:
       "Personal shopping en Europe, fret aérien et suivi transparent jusqu'à Kinshasa.",
-    url: siteUrl,
-    siteName: "Adhilix",
+    url: absoluteSiteUrl("/"),
+    siteName: SITE.name,
     locale: "fr_CD",
     type: "website",
   },
@@ -48,7 +47,8 @@ export const metadata: Metadata = {
     description:
       "Personal shopping en Europe, fret aérien et suivi transparent jusqu'à Kinshasa.",
   },
-  alternates: { canonical: "/" },
+  // Public pages are indexable by default; the private admin route opts out.
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -61,8 +61,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Adhilix",
-    url: siteUrl,
+    name: SITE.name,
+    url: absoluteSiteUrl("/"),
     description: metadata.description,
     telephone: "+243815828281",
     areaServed: ["CD", "FR", "BE"],
