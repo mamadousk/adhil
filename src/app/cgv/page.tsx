@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { absoluteSiteUrl, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "CGV / CGS",
   description: "Conditions générales de vente et de services d'Adhilix.",
-  alternates: { canonical: "/cgv" },
+  alternates: { canonical: absoluteSiteUrl("/cgv") },
 };
 
 const sections = [

@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
+import { absoluteSiteUrl, SITEMAP_ROUTES } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://adhilix.com";
-  const routes = ["", "/boutique", "/suivi", "/faq", "/contact", "/cgv", "/commandes-retours"];
-  const now = new Date();
-  return routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/boutique" ? 0.9 : 0.7,
+  return SITEMAP_ROUTES.map(({ path, ...routeMetadata }) => ({
+    url: absoluteSiteUrl(path),
+    ...routeMetadata,
   }));
 }
